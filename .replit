@@ -3,6 +3,7 @@ run = "npm install & npm start"
 
 [nix]
 channel = "stable-25_05"
+packages = ["puppeteer-cli"]
 
 [deployment]
 run = ["sh", "-c", "npm install & npm start"]
