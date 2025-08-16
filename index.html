@@ -1,159 +1,338 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Social Media Automation</title>
-    <!-- Latest compiled and minified CSS -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css"
-        integrity="sha384-HSMxcRTRxnN+Bdg0JdbxYKrThecOKuH5zCYotlSAcp1+c8xmyTe9GYg1l9a69psu" crossorigin="anonymous">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"
-        integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
-    <!-- Latest compiled and minified JavaScript -->
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"
-        integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd"
-        crossorigin="anonymous"></script>
-    <script src="libs/leader-line.min.js"></script>
-    <style>
-        .bar {
-            height: 100%;
-            width: 50px;
-            position: fixed;
-            z-index: 1;
-            top: 0;
-            background-color: darkslategray;
-            overflow-x: hidden;
-            padding-top: 20px;
+    <title>Social Media Automation Dashboard</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6'
+                    }
+                }
+            }
         }
-
-        .left {
-            left: 0;
-        }
-
-        .right {
-            right: 0;
-        }
-
-        .bar img {
-            margin: 5px;
-            border-radius: 50px;
-            border: 2px solid white;
-            background-color: white;
-            vertical-align: middle;
-        }
-
-        .main {
-            height: 100%;
-            min-height: 100%;
-            margin-left: 50px;
-            margin-right: 50px;
-            /* Same as the width of the sidenav */
-            font-size: 28px;
-            /* Increased text to enable scrolling */
-            padding: 0px 10px;
-        }
-
-        .main>p {
-            text-align: center;
-        }
-
-        .dashboard {
-            height: 300px;
-            width: 300px;
-            background-color: #8a6d3b;
-            border-radius: 300px;
-            padding: 20px;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-        }
-
-        .dashboard p {
-            margin: 0;
-        }
-
-        .small-label {
-            font-size: small;
-        }
-
-        .center {
-            text-align: center;
-        }
-
-        .white {
-            color: white;
-        }
-
-        .offwhite {
-            color: gainsboro;
-        }
-
-        .margin50 {
-            margin-top: 50px;
-        }
-    </style>
+    </script>
 </head>
 <body>
-    <div class="bar left img-container">
-        <div class="img-content">
-            <img src="assets/instagram.svg" alt="istagram" height="40" width="40" id="left-instagram">
-            <img src="assets/facebook.svg" alt="istagram" height="40" width="40" id="left-facebook">
-            <img src="assets/telegram.svg" alt="istagram" height="40" width="40" id="left-telegram">
-            <img src="assets/twitter.svg" alt="istagram" height="40" width="40" id="left-twitter">
-            <img src="assets/behance.svg" alt="istagram" height="40" width="40" id="left-behance">
-            <img src="assets/blogger.svg" alt="istagram" height="40" width="40" id="left-blogger">
-            <img src="assets/linkedin.svg" alt="istagram" height="40" width="40" id="left-linkedin">
-            <img src="assets/pinterest.svg" alt="istagram" height="40" width="40" id="left-pinterest">
-            <img src="assets/skype.svg" alt="istagram" height="40" width="40" id="left-skype">
-            <img src="assets/whatsapp.svg" alt="istagram" height="40" width="40" id="left-whatsapp">
-            <img src="assets/youtube.svg" alt="istagram" height="40" width="40" id="left-youtube">
-        </div>
-    </div>
+    <div id="root"></div>
 
-    <div class="main">
-        <p>Social Media Automation</p>
-        <div class="main-circle">
-            <div class="dashboard">
-                <!-- pending approval  -->
-                <div class="row margin50">
-                    <div class="col-md-6 center col-md-offset-3">
-                        <p class="small-label offwhite">Pending for approval</p>
-                        <p class="center white">256</p>
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { Calendar, BarChart3, Users, Zap, MessageCircle, Settings, Plus, Play, Pause, TrendingUp, Eye, Target, Clock, AlertCircle } = lucide;
+
+        // Mock data for demonstration
+        const socialPlatforms = [
+            { name: 'Instagram', icon: '📷', color: 'from-pink-500 to-purple-600', connected: true, posts: 156, engagement: '4.2%' },
+            { name: 'Twitter', icon: '🐦', color: 'from-blue-400 to-blue-600', connected: true, posts: 289, engagement: '3.8%' },
+            { name: 'Facebook', icon: '📘', color: 'from-blue-600 to-blue-800', connected: true, posts: 134, engagement: '5.1%' },
+            { name: 'LinkedIn', icon: '💼', color: 'from-blue-700 to-indigo-800', connected: false, posts: 67, engagement: '6.3%' },
+            { name: 'YouTube', icon: '📺', color: 'from-red-500 to-red-600', connected: true, posts: 23, engagement: '8.7%' },
+            { name: 'TikTok', icon: '🎵', color: 'from-black to-red-600', connected: false, posts: 89, engagement: '12.4%' }
+        ];
+
+        const automationRules = [
+            { id: 1, name: 'Cross-platform posting', source: 'Instagram', target: 'Twitter', status: 'active', trigger: 'New post' },
+            { id: 2, name: 'Scheduled content', source: 'Content Library', target: 'All platforms', status: 'active', trigger: 'Time-based' },
+            { id: 3, name: 'Hashtag monitoring', source: 'Twitter', target: 'Engagement bot', status: 'paused', trigger: '#TechNews' },
+            { id: 4, name: 'Story republishing', source: 'Instagram', target: 'Facebook', status: 'active', trigger: 'Story upload' }
+        ];
+
+        function Dashboard() {
+            const [stats, setStats] = useState({
+                pendingApproval: 0,
+                scheduled: 0,
+                sent: 0,
+                status: 'loading'
+            });
+            const [activeTab, setActiveTab] = useState('overview');
+
+            useEffect(() => {
+                fetch('/api/status')
+                    .then(response => response.json())
+                    .then(data => setStats(data))
+                    .catch(error => console.log('Stats update failed:', error));
+            }, []);
+
+            const StatCard = ({ title, value, icon: Icon, trend, color = "text-blue-600" }) => (
+                <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                    <div className="flex items-center justify-between">
+                        <div>
+                            <p className="text-gray-600 text-sm font-medium">{title}</p>
+                            <p className="text-2xl font-bold text-gray-900 mt-1">{value}</p>
+                            {trend && (
+                                <p className="text-green-600 text-sm mt-1 flex items-center">
+                                    <TrendingUp className="w-4 h-4 mr-1" />
+                                    {trend}
+                                </p>
+                            )}
+                        </div>
+                        <div className={`p-3 rounded-lg bg-opacity-10 ${color.replace('text-', 'bg-')}`}>
+                            <Icon className={`w-6 h-6 ${color}`} />
+                        </div>
                     </div>
                 </div>
-                <!-- messages scheduled  -->
-                <div class="row">
-                    <div class="col-md-6 center">
-                        <p class="small-label center offwhite">Posts Scheduled for future</p>
-                        <p class="center white">256</p>
+            );
+
+            const PlatformCard = ({ platform }) => (
+                <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-all">
+                    <div className="flex items-center justify-between mb-4">
+                        <div className="flex items-center space-x-3">
+                            <div className={`w-12 h-12 rounded-xl bg-gradient-to-r ${platform.color} flex items-center justify-center text-white text-xl`}>
+                                {platform.icon}
+                            </div>
+                            <div>
+                                <h3 className="font-semibold text-gray-900">{platform.name}</h3>
+                                <p className="text-gray-500 text-sm">{platform.posts} posts</p>
+                            </div>
+                        </div>
+                        <div className={`px-3 py-1 rounded-full text-xs font-medium ${platform.connected ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-600'}`}>
+                            {platform.connected ? 'Connected' : 'Disconnected'}
+                        </div>
                     </div>
-                    <!-- messages sent -->
-                    <div class="col-md-6 center">
-                        <p class="small-label center offwhite">Posts sent to social media</p>
-                        <p class="center white">256</p>
+                    <div className="flex justify-between items-center">
+                        <span className="text-gray-600 text-sm">Engagement</span>
+                        <span className="font-semibold text-gray-900">{platform.engagement}</span>
                     </div>
                 </div>
-            </div>
-        </div>
-    </div>
-    <div class="bar right">
-        <img src="assets/instagram.svg" alt="istagram" height="40" width="40" id="right-instagram">
-        <img src="assets/facebook.svg" alt="istagram" height="40" width="40" id="right-facebook">
-        <img src="assets/telegram.svg" alt="istagram" height="40" width="40" id="right-telegram">
-        <img src="assets/twitter.svg" alt="istagram" height="40" width="40" id="right-twitter">
-        <img src="assets/behance.svg" alt="istagram" height="40" width="40" id="right-behance">
-        <img src="assets/blogger.svg" alt="istagram" height="40" width="40" id="right-blogger">
-        <img src="assets/linkedin.svg" alt="istagram" height="40" width="40" id="right-linkedin">
-        <img src="assets/pinterest.svg" alt="istagram" height="40" width="40" id="right-pinterest">
-        <img src="assets/skype.svg" alt="istagram" height="40" width="40" id="right-skype">
-        <img src="assets/whatsapp.svg" alt="istagram" height="40" width="40" id="right-whatsapp">
-        <img src="assets/youtube.svg" alt="istagram" height="40" width="40" id="right-youtube">
-    </div>
+            );
+
+            const AutomationRule = ({ rule }) => (
+                <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                    <div className="flex items-center justify-between mb-3">
+                        <h3 className="font-semibold text-gray-900">{rule.name}</h3>
+                        <div className={`px-3 py-1 rounded-full text-xs font-medium ${rule.status === 'active' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}`}>
+                            {rule.status}
+                        </div>
+                    </div>
+                    <div className="space-y-2 text-sm text-gray-600">
+                        <p><span className="font-medium">Source:</span> {rule.source}</p>
+                        <p><span className="font-medium">Target:</span> {rule.target}</p>
+                        <p><span className="font-medium">Trigger:</span> {rule.trigger}</p>
+                    </div>
+                    <div className="flex space-x-2 mt-4">
+                        <button className="px-3 py-1 bg-primary text-white rounded-lg text-sm hover:bg-primary/90 transition-colors">
+                            Edit
+                        </button>
+                        <button className={`px-3 py-1 rounded-lg text-sm transition-colors ${rule.status === 'active' ? 'bg-yellow-100 text-yellow-800 hover:bg-yellow-200' : 'bg-green-100 text-green-800 hover:bg-green-200'}`}>
+                            {rule.status === 'active' ? 'Pause' : 'Resume'}
+                        </button>
+                    </div>
+                </div>
+            );
+
+            return (
+                <div className="min-h-screen bg-gray-50">
+                    {/* Header */}
+                    <header className="bg-white shadow-sm border-b border-gray-200">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="flex justify-between items-center h-16">
+                                <div className="flex items-center space-x-3">
+                                    <div className="w-8 h-8 bg-gradient-to-r from-primary to-secondary rounded-lg flex items-center justify-center">
+                                        <Zap className="w-5 h-5 text-white" />
+                                    </div>
+                                    <h1 className="text-xl font-bold text-gray-900">Social Media Automation</h1>
+                                </div>
+                                <div className="flex items-center space-x-4">
+                                    <button className="p-2 text-gray-600 hover:text-gray-900 transition-colors">
+                                        <Settings className="w-5 h-5" />
+                                    </button>
+                                    <div className={`px-3 py-1 rounded-full text-sm font-medium ${stats.status === 'running' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-600'}`}>
+                                        {stats.status === 'running' ? 'System Active' : 'System Idle'}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+
+                    {/* Navigation */}
+                    <nav className="bg-white shadow-sm">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="flex space-x-8">
+                                {[
+                                    { id: 'overview', label: 'Overview', icon: BarChart3 },
+                                    { id: 'platforms', label: 'Platforms', icon: Users },
+                                    { id: 'automation', label: 'Automation', icon: Zap },
+                                    { id: 'content', label: 'Content', icon: MessageCircle },
+                                    { id: 'analytics', label: 'Analytics', icon: TrendingUp },
+                                    { id: 'schedule', label: 'Schedule', icon: Calendar }
+                                ].map(tab => (
+                                    <button
+                                        key={tab.id}
+                                        onClick={() => setActiveTab(tab.id)}
+                                        className={`flex items-center space-x-2 py-4 border-b-2 transition-colors ${activeTab === tab.id ? 'border-primary text-primary' : 'border-transparent text-gray-600 hover:text-gray-900'}`}
+                                    >
+                                        <tab.icon className="w-5 h-5" />
+                                        <span className="font-medium">{tab.label}</span>
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    </nav>
+
+                    {/* Main Content */}
+                    <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                        {activeTab === 'overview' && (
+                            <div className="space-y-8">
+                                {/* Stats Grid */}
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                                    <StatCard 
+                                        title="Pending Approval" 
+                                        value={stats.pendingApproval || 256} 
+                                        icon={Clock}
+                                        trend="+12% from last week"
+                                        color="text-yellow-600"
+                                    />
+                                    <StatCard 
+                                        title="Scheduled Posts" 
+                                        value={stats.scheduled || 246} 
+                                        icon={Calendar}
+                                        trend="+8% from last week"
+                                        color="text-blue-600"
+                                    />
+                                    <StatCard 
+                                        title="Posts Sent" 
+                                        value={stats.sent || 277} 
+                                        icon={Target}
+                                        trend="+15% from last week"
+                                        color="text-green-600"
+                                    />
+                                    <StatCard 
+                                        title="Total Engagement" 
+                                        value="5.2%" 
+                                        icon={TrendingUp}
+                                        trend="+2.1% from last week"
+                                        color="text-purple-600"
+                                    />
+                                </div>
+
+                                {/* Quick Actions */}
+                                <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                                    <h2 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h2>
+                                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                        <button className="flex items-center space-x-3 p-4 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                                            <Plus className="w-5 h-5" />
+                                            <span>Create New Post</span>
+                                        </button>
+                                        <button className="flex items-center space-x-3 p-4 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
+                                            <Calendar className="w-5 h-5" />
+                                            <span>Schedule Content</span>
+                                        </button>
+                                        <button className="flex items-center space-x-3 p-4 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors">
+                                            <Zap className="w-5 h-5" />
+                                            <span>New Automation</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                {/* Recent Activity */}
+                                <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                                    <h2 className="text-lg font-semibold text-gray-900 mb-4">Recent Activity</h2>
+                                    <div className="space-y-4">
+                                        {[
+                                            { action: 'Posted to Instagram', time: '2 minutes ago', status: 'success' },
+                                            { action: 'Scheduled 5 posts for tomorrow', time: '15 minutes ago', status: 'info' },
+                                            { action: 'Twitter automation triggered', time: '1 hour ago', status: 'success' },
+                                            { action: 'Failed to post to LinkedIn', time: '2 hours ago', status: 'error' }
+                                        ].map((activity, index) => (
+                                            <div key={index} className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+                                                <div className={`w-2 h-2 rounded-full ${activity.status === 'success' ? 'bg-green-500' : activity.status === 'error' ? 'bg-red-500' : 'bg-blue-500'}`}></div>
+                                                <span className="flex-1 text-gray-900">{activity.action}</span>
+                                                <span className="text-gray-500 text-sm">{activity.time}</span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {activeTab === 'platforms' && (
+                            <div className="space-y-6">
+                                <div className="flex justify-between items-center">
+                                    <h2 className="text-2xl font-bold text-gray-900">Connected Platforms</h2>
+                                    <button className="flex items-center space-x-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                                        <Plus className="w-4 h-4" />
+                                        <span>Connect Platform</span>
+                                    </button>
+                                </div>
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                    {socialPlatforms.map((platform, index) => (
+                                        <PlatformCard key={index} platform={platform} />
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
+                        {activeTab === 'automation' && (
+                            <div className="space-y-6">
+                                <div className="flex justify-between items-center">
+                                    <h2 className="text-2xl font-bold text-gray-900">Automation Rules</h2>
+                                    <button className="flex items-center space-x-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                                        <Plus className="w-4 h-4" />
+                                        <span>Create Rule</span>
+                                    </button>
+                                </div>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    {automationRules.map(rule => (
+                                        <AutomationRule key={rule.id} rule={rule} />
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
+                        {activeTab === 'content' && (
+                            <div className="space-y-6">
+                                <div className="flex justify-between items-center">
+                                    <h2 className="text-2xl font-bold text-gray-900">Content Library</h2>
+                                    <button className="flex items-center space-x-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                                        <Plus className="w-4 h-4" />
+                                        <span>Add Content</span>
+                                    </button>
+                                </div>
+                                <div className="bg-white rounded-xl p-8 shadow-sm border border-gray-100 text-center">
+                                    <MessageCircle className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+                                    <h3 className="text-lg font-semibold text-gray-900 mb-2">Content Management Coming Soon</h3>
+                                    <p className="text-gray-600">Create, edit, and organize your social media content in one place.</p>
+                                </div>
+                            </div>
+                        )}
+
+                        {activeTab === 'analytics' && (
+                            <div className="space-y-6">
+                                <h2 className="text-2xl font-bold text-gray-900">Analytics Dashboard</h2>
+                                <div className="bg-white rounded-xl p-8 shadow-sm border border-gray-100 text-center">
+                                    <BarChart3 className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+                                    <h3 className="text-lg font-semibold text-gray-900 mb-2">Advanced Analytics Coming Soon</h3>
+                                    <p className="text-gray-600">Track performance, engagement, and ROI across all your social media platforms.</p>
+                                </div>
+                            </div>
+                        )}
+
+                        {activeTab === 'schedule' && (
+                            <div className="space-y-6">
+                                <h2 className="text-2xl font-bold text-gray-900">Content Schedule</h2>
+                                <div className="bg-white rounded-xl p-8 shadow-sm border border-gray-100 text-center">
+                                    <Calendar className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+                                    <h3 className="text-lg font-semibold text-gray-900 mb-2">Smart Scheduling Coming Soon</h3>
+                                    <p className="text-gray-600">Plan and schedule your content with our intelligent calendar system.</p>
+                                </div>
+                            </div>
+                        )}
+                    </main>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<Dashboard />, document.getElementById('root'));
+    </script>
 </body>
-<script src="libs/leader-line.min.js"></script>
-<script src="line-helper.js"></script>
-<script src="libs/numberAnimate.js"></script>
-<script src="index.js"></script>
 </html>
