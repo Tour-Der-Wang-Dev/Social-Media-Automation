@@ -17,11 +17,14 @@ const mimeTypes = {
 };
 
 const server = http.createServer((req, res) => {
-    let filePath = req.url === '/' ? '/index.html' : req.url;
-
     // Remove query parameters if any
-    const urlParts = filePath.split('?');
-    filePath = urlParts[0];
+    const urlParts = req.url.split('?');
+    let filePath = urlParts[0];
+
+    // Handle root path
+    if (filePath === '/') {
+        filePath = '/index.html';
+    }
 
     // Resolve the file path
     filePath = path.join(__dirname, filePath);
