@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,339 +28,411 @@
 
     <script type="text/babel">
         const { useState, useEffect } = React;
-        const { createRoot } = ReactDOM;
-
+        
         // Icon components from Lucide
-        const Calendar = lucide.Calendar;
-        const BarChart3 = lucide.BarChart3;
-        const Users = lucide.Users;
-        const Zap = lucide.Zap;
-        const MessageCircle = lucide.MessageCircle;
-        const Settings = lucide.Settings;
-        const Plus = lucide.Plus;
-        const Play = lucide.Play;
-        const Pause = lucide.Pause;
-        const TrendingUp = lucide.TrendingUp;
-        const Eye = lucide.Eye;
-        const Target = lucide.Target;
-        const Clock = lucide.Clock;
-        const AlertCircle = lucide.AlertCircle;
+        const BarChart3 = () => React.createElement(lucide.BarChart3);
+        const Users = () => React.createElement(lucide.Users);
+        const Calendar = () => React.createElement(lucide.Calendar);
+        const TrendingUp = () => React.createElement(lucide.TrendingUp);
+        const Play = () => React.createElement(lucide.Play);
+        const Pause = () => React.createElement(lucide.Pause);
+        const Plus = () => React.createElement(lucide.Plus);
+        const Settings = () => React.createElement(lucide.Settings);
+        const Home = () => React.createElement(lucide.Home);
+        const MessageSquare = () => React.createElement(lucide.MessageSquare);
+        const BarChart = () => React.createElement(lucide.BarChart);
+        const Zap = () => React.createElement(lucide.Zap);
+        const Share2 = () => React.createElement(lucide.Share2);
 
-        // StatCard Component
-        const StatCard = ({ icon, title, value, change, color }) => {
-                                return (
-                                    <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300">
-                                        <div className="flex items-center justify-between">
-                                            <div>
-                                                <p className="text-sm font-medium text-gray-600">{title}</p>
-                                                <p className="text-2xl font-bold text-gray-900 mt-1">{value}</p>
-                                                <p className="text-sm text-green-600 mt-2">
-                                                    <span className="font-medium">{change}</span> from last month
-                                                </p>
-                                            </div>
-                                            <div className={`p-3 rounded-full bg-gradient-to-br ${color}`}>
-                                                {React.createElement(icon, { 
-                                                    className: "h-6 w-6 text-white" 
-                                                })}
-                                            </div>
-                                        </div>
-                                    </div>
-                                );
-                            };
+        const StatCard = ({ title, value, icon: Icon, color }) => (
+            <div className={`bg-white rounded-xl p-6 shadow-sm card-hover border border-gray-100`}>
+                <div className="flex items-center justify-between">
+                    <div>
+                        <p className="text-gray-600 text-sm font-medium">{title}</p>
+                        <p className="text-3xl font-bold text-gray-900 mt-2">{value}</p>
+                    </div>
+                    <div className={`w-12 h-12 ${color} rounded-lg flex items-center justify-center`}>
+                        <Icon className="w-6 h-6 text-white" />
+                    </div>
+                </div>
+            </div>
+        );
 
-        // PlatformCard Component
         const PlatformCard = ({ platform }) => (
-            <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100 card-hover">
+            <div className="bg-white rounded-xl p-6 shadow-sm card-hover border border-gray-100">
                 <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center space-x-3">
-                        <div className={`w-12 h-12 rounded-xl bg-gradient-to-r ${platform.color} flex items-center justify-center text-white text-xl`}>
+                        <div className={`w-10 h-10 bg-gradient-to-r ${platform.color} rounded-lg flex items-center justify-center text-white font-bold`}>
                             {platform.icon}
                         </div>
                         <div>
                             <h3 className="font-semibold text-gray-900">{platform.name}</h3>
-                            <p className="text-gray-500 text-sm">{platform.posts} posts</p>
+                            <p className="text-sm text-gray-500">{platform.connected ? 'Connected' : 'Not connected'}</p>
                         </div>
                     </div>
-                    <div className={`px-3 py-1 rounded-full text-xs font-medium ${platform.connected ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-600'}`}>
-                        {platform.connected ? 'Connected' : 'Disconnected'}
-                    </div>
+                    <div className={`w-3 h-3 rounded-full ${platform.connected ? 'bg-green-400' : 'bg-gray-300'}`}></div>
                 </div>
-                <div className="flex justify-between items-center">
-                    <span className="text-gray-600 text-sm">Engagement</span>
-                    <span className="font-semibold text-gray-900">{platform.engagement}</span>
+                <div className="grid grid-cols-2 gap-4">
+                    <div>
+                        <p className="text-2xl font-bold text-gray-900">{platform.posts}</p>
+                        <p className="text-sm text-gray-500">Posts</p>
+                    </div>
+                    <div>
+                        <p className="text-2xl font-bold text-green-600">{platform.engagement}</p>
+                        <p className="text-sm text-gray-500">Engagement</p>
+                    </div>
                 </div>
             </div>
         );
 
-        // AutomationRule Component
         const AutomationRule = ({ rule }) => (
-            <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100 card-hover">
+            <div className="bg-white rounded-xl p-6 shadow-sm card-hover border border-gray-100">
                 <div className="flex items-center justify-between mb-3">
                     <h3 className="font-semibold text-gray-900">{rule.name}</h3>
-                    <div className={`px-3 py-1 rounded-full text-xs font-medium ${rule.status === 'active' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-600'}`}>
+                    <div className={`px-3 py-1 rounded-full text-xs font-medium ${
+                        rule.status === 'active' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
+                    }`}>
                         {rule.status}
                     </div>
                 </div>
                 <div className="space-y-2">
-                    <div className="flex justify-between text-sm">
-                        <span className="text-gray-600">Source:</span>
-                        <span className="font-medium">{rule.source}</span>
+                    <div className="flex items-center text-sm text-gray-600">
+                        <span className="font-medium">From:</span>
+                        <span className="ml-2">{rule.source}</span>
                     </div>
-                    <div className="flex justify-between text-sm">
-                        <span className="text-gray-600">Target:</span>
-                        <span className="font-medium">{rule.target}</span>
+                    <div className="flex items-center text-sm text-gray-600">
+                        <span className="font-medium">To:</span>
+                        <span className="ml-2">{rule.target}</span>
                     </div>
-                    <div className="flex justify-between text-sm">
-                        <span className="text-gray-600">Trigger:</span>
-                        <span className="font-medium">{rule.trigger}</span>
+                    <div className="flex items-center text-sm text-gray-600">
+                        <span className="font-medium">Trigger:</span>
+                        <span className="ml-2">{rule.trigger}</span>
                     </div>
                 </div>
             </div>
         );
 
-        // Main Dashboard Component
+        const NavButton = ({ icon: Icon, label, active, onClick }) => (
+            <button
+                onClick={onClick}
+                className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
+                    active 
+                        ? 'bg-indigo-50 text-indigo-700 border-r-2 border-indigo-700' 
+                        : 'text-gray-600 hover:bg-gray-50'
+                }`}
+            >
+                <Icon className="w-5 h-5" />
+                <span className="font-medium">{label}</span>
+            </button>
+        );
+
         const Dashboard = () => {
             const [activeTab, setActiveTab] = useState('dashboard');
-            const [automationRunning, setAutomationRunning] = useState(false);
+            const [stats, setStats] = useState({ pendingApproval: 256, scheduled: 246, sent: 277 });
             const [platforms, setPlatforms] = useState([]);
-            const [rules, setRules] = useState([]);
-            const [stats, setStats] = useState({});
+            const [automationRules, setAutomationRules] = useState([]);
+            const [automationRunning, setAutomationRunning] = useState(false);
+            const [analytics, setAnalytics] = useState(null);
 
-            // Fetch data from API
             useEffect(() => {
-                fetchPlatforms();
-                fetchRules();
-                fetchStats();
+                fetchData();
+                const interval = setInterval(fetchData, 30000);
+                return () => clearInterval(interval);
             }, []);
 
-            const fetchPlatforms = async () => {
+            const fetchData = async () => {
                 try {
-                    const response = await fetch('/api/platforms');
-                    const data = await response.json();
-                    setPlatforms(data);
-                } catch (error) {
-                    console.error('Error fetching platforms:', error);
-                }
-            };
+                    const [statusRes, platformsRes, rulesRes, analyticsRes] = await Promise.all([
+                        fetch('/api/status'),
+                        fetch('/api/platforms'),
+                        fetch('/api/automation-rules'),
+                        fetch('/api/analytics')
+                    ]);
 
-            const fetchRules = async () => {
-                try {
-                    const response = await fetch('/api/automation-rules');
-                    const data = await response.json();
-                    setRules(data);
+                    setStats(await statusRes.json());
+                    setPlatforms(await platformsRes.json());
+                    setAutomationRules(await rulesRes.json());
+                    setAnalytics(await analyticsRes.json());
                 } catch (error) {
-                    console.error('Error fetching rules:', error);
-                }
-            };
-
-            const fetchStats = async () => {
-                try {
-                    const response = await fetch('/api/status');
-                    const data = await response.json();
-                    setStats(data);
-                } catch (error) {
-                    console.error('Error fetching stats:', error);
+                    console.error('Failed to fetch data:', error);
                 }
             };
 
             const toggleAutomation = async () => {
                 try {
-                    const response = await fetch('/api/automation/toggle', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' }
-                    });
-                    const data = await response.json();
-                    setAutomationRunning(data.status === 'started');
+                    const response = await fetch('/api/automation/toggle', { method: 'POST' });
+                    const result = await response.json();
+                    setAutomationRunning(result.status === 'started');
                 } catch (error) {
-                    console.error('Error toggling automation:', error);
+                    console.error('Failed to toggle automation:', error);
                 }
             };
 
-            const NavButton = ({ icon, label, active = false, onClick }) => {
-                                return (
-                                    <button 
-                                        onClick={onClick}
-                                        className={`flex items-center space-x-3 px-4 py-3 rounded-lg transition-all duration-200 w-full text-left ${
-                                            active 
-                                                ? 'bg-blue-50 text-blue-600 border-r-2 border-blue-600' 
-                                                : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
-                                        }`}
-                                    >
-                                        {React.createElement(icon, { className: "h-5 w-5" })}
-                                        <span className="font-medium">{label}</span>
-                                    </button>
-                                );
-                            };
+            const navigationItems = [
+                { id: 'dashboard', label: 'Dashboard', icon: Home },
+                { id: 'content', label: 'Content', icon: MessageSquare },
+                { id: 'analytics', label: 'Analytics', icon: BarChart },
+                { id: 'automation', label: 'Automation', icon: Zap },
+                { id: 'platforms', label: 'Platforms', icon: Share2 },
+                { id: 'settings', label: 'Settings', icon: Settings }
+            ];
 
-            return (
-                <div className="min-h-screen bg-gray-50">
-                    <div className="flex h-screen">
-                        {/* Sidebar */}
-                        <nav className="w-64 bg-white shadow-sm border-r border-gray-200">
-                            <div className="p-6">
-                                <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                                    SocialBot
-                                </h1>
-                                <p className="text-gray-500 text-sm mt-1">Automation Dashboard</p>
-                            </div>
-                            <div className="px-4 space-y-2">
-                                <NavButton
-                                    icon={BarChart3}
-                                    label="Dashboard"
-                                    isActive={activeTab === 'dashboard'}
-                                    onClick={() => setActiveTab('dashboard')}
-                                />
-                                <NavButton
-                                    icon={Zap}
-                                    label="Automation"
-                                    isActive={activeTab === 'automation'}
-                                    onClick={() => setActiveTab('automation')}
-                                />
-                                <NavButton
-                                    icon={Calendar}
-                                    label="Schedule"
-                                    isActive={activeTab === 'schedule'}
-                                    onClick={() => setActiveTab('schedule')}
-                                />
-                                <NavButton
-                                    icon={MessageCircle}
-                                    label="Content"
-                                    isActive={activeTab === 'content'}
-                                    onClick={() => setActiveTab('content')}
-                                />
-                                <NavButton
-                                    icon={Target}
-                                    label="Analytics"
-                                    isActive={activeTab === 'analytics'}
-                                    onClick={() => setActiveTab('analytics')}
-                                />
-                                <NavButton
-                                    icon={Settings}
-                                    label="Settings"
-                                    isActive={activeTab === 'settings'}
-                                    onClick={() => setActiveTab('settings')}
-                                />
-                            </div>
-                        </nav>
+            const renderContent = () => {
+                switch (activeTab) {
+                    case 'dashboard':
+                        return (
+                            <div className="space-y-8">
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                    <StatCard
+                                        title="Pending Approval"
+                                        value={stats.pendingApproval}
+                                        icon={Users}
+                                        color="bg-gradient-to-r from-blue-500 to-blue-600"
+                                    />
+                                    <StatCard
+                                        title="Scheduled Posts"
+                                        value={stats.scheduled}
+                                        icon={Calendar}
+                                        color="bg-gradient-to-r from-green-500 to-green-600"
+                                    />
+                                    <StatCard
+                                        title="Posts Sent"
+                                        value={stats.sent}
+                                        icon={TrendingUp}
+                                        color="bg-gradient-to-r from-purple-500 to-purple-600"
+                                    />
+                                </div>
 
-                        {/* Main Content */}
-                        <div className="flex-1 overflow-auto">
-                            <header className="bg-white border-b border-gray-200 px-8 py-6">
-                                <div className="flex items-center justify-between">
-                                    <div>
-                                        <h2 className="text-2xl font-bold text-gray-900">
-                                            {activeTab.charAt(0).toUpperCase() + activeTab.slice(1)}
-                                        </h2>
-                                        <p className="text-gray-600 mt-1">Manage your social media automation</p>
+                                <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                                    <h3 className="text-lg font-semibold text-gray-900 mb-6">Connected Platforms</h3>
+                                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                        {platforms.map(platform => (
+                                            <PlatformCard key={platform.name} platform={platform} />
+                                        ))}
                                     </div>
-                                    <div className="flex items-center space-x-4">
-                                        <button
-                                            onClick={toggleAutomation}
-                                            className={`flex items-center space-x-2 px-4 py-2 rounded-lg font-medium transition-all ${
-                                                automationRunning
-                                                    ? 'bg-red-100 text-red-700 hover:bg-red-200'
-                                                    : 'bg-green-100 text-green-700 hover:bg-green-200'
-                                            }`}
-                                        >
-                                            {automationRunning ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-                                            <span>{automationRunning ? 'Stop' : 'Start'} Automation</span>
+                                </div>
+
+                                <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                                    <h3 className="text-lg font-semibold text-gray-900 mb-6">Active Automation Rules</h3>
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        {automationRules.map(rule => (
+                                            <AutomationRule key={rule.id} rule={rule} />
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        );
+
+                    case 'content':
+                        return (
+                            <div className="bg-white rounded-xl p-8 shadow-sm border border-gray-100">
+                                <h3 className="text-2xl font-bold text-gray-900 mb-6">Content Management</h3>
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                    <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                                        <Plus className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                                        <h4 className="text-lg font-semibold text-gray-900 mb-2">Create New Post</h4>
+                                        <p className="text-gray-600">Start creating engaging content for your audience</p>
+                                    </div>
+                                    <div className="bg-gradient-to-r from-pink-500 to-purple-600 rounded-lg p-6 text-white">
+                                        <h4 className="text-lg font-semibold mb-2">Content Templates</h4>
+                                        <p className="text-pink-100 mb-4">12 templates available</p>
+                                        <button className="bg-white text-purple-600 px-4 py-2 rounded-lg font-medium">
+                                            Browse Templates
                                         </button>
-                                        <button className="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors flex items-center space-x-2">
+                                    </div>
+                                    <div className="bg-gradient-to-r from-blue-500 to-cyan-600 rounded-lg p-6 text-white">
+                                        <h4 className="text-lg font-semibold mb-2">AI Content Generator</h4>
+                                        <p className="text-blue-100 mb-4">Generate ideas automatically</p>
+                                        <button className="bg-white text-blue-600 px-4 py-2 rounded-lg font-medium">
+                                            Generate Content
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        );
+
+                    case 'analytics':
+                        return (
+                            <div className="space-y-6">
+                                <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                                    {analytics && (
+                                        <>
+                                            <StatCard
+                                                title="Total Posts"
+                                                value={analytics.totalPosts}
+                                                icon={BarChart3}
+                                                color="bg-gradient-to-r from-indigo-500 to-indigo-600"
+                                            />
+                                            <StatCard
+                                                title="Total Engagement"
+                                                value={analytics.totalEngagement.toLocaleString()}
+                                                icon={TrendingUp}
+                                                color="bg-gradient-to-r from-green-500 to-green-600"
+                                            />
+                                            <StatCard
+                                                title="Avg. Engagement"
+                                                value={analytics.averageEngagement}
+                                                icon={Users}
+                                                color="bg-gradient-to-r from-yellow-500 to-yellow-600"
+                                            />
+                                            <StatCard
+                                                title="Weekly Growth"
+                                                value={analytics.weeklyGrowth}
+                                                icon={TrendingUp}
+                                                color="bg-gradient-to-r from-red-500 to-red-600"
+                                            />
+                                        </>
+                                    )}
+                                </div>
+                                <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                                    <h3 className="text-lg font-semibold text-gray-900 mb-6">Performance Overview</h3>
+                                    <div className="h-64 bg-gray-50 rounded-lg flex items-center justify-center">
+                                        <p className="text-gray-500">Analytics chart would go here</p>
+                                    </div>
+                                </div>
+                            </div>
+                        );
+
+                    case 'automation':
+                        return (
+                            <div className="space-y-6">
+                                <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                                    <div className="flex items-center justify-between mb-6">
+                                        <h3 className="text-lg font-semibold text-gray-900">Automation Rules</h3>
+                                        <button className="bg-indigo-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-indigo-700 transition-colors flex items-center space-x-2">
                                             <Plus className="w-4 h-4" />
                                             <span>New Rule</span>
                                         </button>
                                     </div>
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        {automationRules.map(rule => (
+                                            <AutomationRule key={rule.id} rule={rule} />
+                                        ))}
+                                    </div>
                                 </div>
-                            </header>
+                            </div>
+                        );
 
-                            <main className="p-8">
-                                {activeTab === 'dashboard' && (
-                                    <div className="space-y-8">
-                                        {/* Stats Grid */}
-                                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                                            <StatCard
-                                                icon={Clock}
-                                                title="Pending Approval"
-                                                value={stats.pendingApproval || "256"}
-                                                change="+12%"
-                                                color="from-orange-500 to-red-500"
-                                            />
-                                            <StatCard
-                                                icon={Calendar}
-                                                title="Scheduled Posts"
-                                                value={stats.scheduled || "246"}
-                                                change="+8%"
-                                                color="from-blue-500 to-indigo-600"
-                                            />
-                                            <StatCard
-                                                icon={TrendingUp}
-                                                title="Posts Sent"
-                                                value={stats.sent || "277"}
-                                                change="+23%"
-                                                color="from-green-500 to-emerald-600"
-                                            />
-                                            <StatCard
-                                                icon={Users}
-                                                title="Total Engagement"
-                                                value="89.4K"
-                                                change="+15%"
-                                                color="from-purple-500 to-pink-600"
-                                            />
-                                        </div>
+                    case 'platforms':
+                        return (
+                            <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                                <h3 className="text-lg font-semibold text-gray-900 mb-6">Social Media Platforms</h3>
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                    {platforms.map(platform => (
+                                        <PlatformCard key={platform.name} platform={platform} />
+                                    ))}
+                                </div>
+                            </div>
+                        );
 
-                                        {/* Platforms Grid */}
-                                        <div>
-                                            <h3 className="text-xl font-bold text-gray-900 mb-6">Connected Platforms</h3>
-                                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                                                {platforms.map((platform, index) => (
-                                                    <PlatformCard key={index} platform={platform} />
-                                                ))}
+                    case 'settings':
+                        return (
+                            <div className="bg-white rounded-xl p-8 shadow-sm border border-gray-100">
+                                <h3 className="text-2xl font-bold text-gray-900 mb-6">Settings</h3>
+                                <div className="space-y-6">
+                                    <div>
+                                        <h4 className="text-lg font-semibold text-gray-900 mb-4">Account Settings</h4>
+                                        <div className="space-y-4">
+                                            <div>
+                                                <label className="block text-sm font-medium text-gray-700 mb-2">
+                                                    Default Posting Time
+                                                </label>
+                                                <input
+                                                    type="time"
+                                                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                                />
                                             </div>
-                                        </div>
-
-                                        {/* Automation Rules */}
-                                        <div>
-                                            <h3 className="text-xl font-bold text-gray-900 mb-6">Active Automation Rules</h3>
-                                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                                {rules.map((rule, index) => (
-                                                    <AutomationRule key={index} rule={rule} />
-                                                ))}
+                                            <div>
+                                                <label className="block text-sm font-medium text-gray-700 mb-2">
+                                                    Timezone
+                                                </label>
+                                                <select className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                                    <option>UTC-5 (Eastern Time)</option>
+                                                    <option>UTC-8 (Pacific Time)</option>
+                                                    <option>UTC+0 (GMT)</option>
+                                                </select>
                                             </div>
                                         </div>
                                     </div>
-                                )}
+                                </div>
+                            </div>
+                        );
 
-                                {activeTab !== 'dashboard' && (
-                                    <div className="bg-white rounded-xl p-12 shadow-sm border border-gray-100 text-center">
-                                        <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                                            <Eye className="w-8 h-8 text-gray-400" />
-                                        </div>
-                                        <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                                            {activeTab.charAt(0).toUpperCase() + activeTab.slice(1)} Section
-                                        </h3>
-                                        <p className="text-gray-600">
-                                            This section is under development. More features coming soon!
-                                        </p>
-                                    </div>
-                                )}
-                            </main>
+                    default:
+                        return <div>Page not found</div>;
+                }
+            };
+
+            return (
+                <div className="min-h-screen bg-gray-50 flex">
+                    {/* Sidebar */}
+                    <div className="w-64 bg-white shadow-sm border-r border-gray-200">
+                        <div className="p-6">
+                            <div className="flex items-center space-x-3">
+                                <div className="w-10 h-10 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-lg flex items-center justify-center">
+                                    <Zap className="w-6 h-6 text-white" />
+                                </div>
+                                <div>
+                                    <h1 className="text-xl font-bold text-gray-900">SMA Dashboard</h1>
+                                    <p className="text-sm text-gray-500">Automation Hub</p>
+                                </div>
+                            </div>
                         </div>
+
+                        <nav className="px-4 space-y-2">
+                            {navigationItems.map(item => (
+                                <NavButton
+                                    key={item.id}
+                                    icon={item.icon}
+                                    label={item.label}
+                                    active={activeTab === item.id}
+                                    onClick={() => setActiveTab(item.id)}
+                                />
+                            ))}
+                        </nav>
+                    </div>
+
+                    {/* Main Content */}
+                    <div className="flex-1 overflow-auto">
+                        <header className="bg-white border-b border-gray-200 px-8 py-6">
+                            <div className="flex items-center justify-between">
+                                <div>
+                                    <h2 className="text-2xl font-bold text-gray-900">
+                                        {activeTab.charAt(0).toUpperCase() + activeTab.slice(1)}
+                                    </h2>
+                                    <p className="text-gray-600 mt-1">Manage your social media automation</p>
+                                </div>
+                                <div className="flex items-center space-x-4">
+                                    <button
+                                        onClick={toggleAutomation}
+                                        className={`flex items-center space-x-2 px-4 py-2 rounded-lg font-medium transition-all ${
+                                            automationRunning
+                                                ? 'bg-red-100 text-red-700 hover:bg-red-200'
+                                                : 'bg-green-100 text-green-700 hover:bg-green-200'
+                                        }`}
+                                    >
+                                        {automationRunning ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+                                        <span>{automationRunning ? 'Stop' : 'Start'} Automation</span>
+                                    </button>
+                                    <button className="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors flex items-center space-x-2">
+                                        <Plus className="w-4 h-4" />
+                                        <span>Quick Post</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </header>
+
+                        <main className="p-8">
+                            {renderContent()}
+                        </main>
                     </div>
                 </div>
             );
         };
 
-        // Initialize React 18 with createRoot
-        const container = document.getElementById('root');
-        const root = createRoot 
-                            ? createRoot(document.getElementById('root'))
-                            : { render: (element) => ReactDOM.render(element, document.getElementById('root')) };
-
-                        if (createRoot) {
-                            root.render(<Dashboard />);
-                        } else {
-                            root.render(<Dashboard />);
-                        }
+        // Use React 18 createRoot instead of ReactDOM.render
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<Dashboard />);
     </script>
 </body>
 </html>
