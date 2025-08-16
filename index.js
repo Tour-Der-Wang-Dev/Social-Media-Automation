@@ -9,6 +9,22 @@ lineHelper.drawLine(".dashboard", "#right-twitter");
 lineHelper.drawLine(".dashboard", "#right-facebook");
 lineHelper.drawLine(".dashboard", "#right-skype");
 $("p.center.white").numberAnimate();
+
+// Fetch real-time data from the server
+function updateStats() {
+    fetch('/api/status')
+        .then(response => response.json())
+        .then(data => {
+            $("p.center.white").eq(0).text(data.pendingApproval);
+            $("p.center.white").eq(1).text(data.scheduled);
+            $("p.center.white").eq(2).text(data.sent);
+        })
+        .catch(error => console.log('Stats update failed:', error));
+}
+
+// Update stats every 30 seconds
+setInterval(updateStats, 30000);
+updateStats(); // Initial load
 //lineHelper.highlightLine("#left-twitter", ".dashboard","New post received");
 //$("p.center.white").numberAnimate("set",400);
 

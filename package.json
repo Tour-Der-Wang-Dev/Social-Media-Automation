@@ -1,17 +1,16 @@
 {
     "name": "social-media-automation",
     "version": "0.1.0",
-    "description": "",
-    "main": "main.js",
+    "description": "Web-based Social Media Automation Tool",
+    "main": "server.js",
     "scripts": {
-        "start": "electron ."
+        "start": "node server.js",
+        "dev": "node server.js"
     },
     "author": "Arpit Vasani, Parshwa Kapadia",
     "license": "MIT",
-    "devDependencies": {
-        "electron": "^37.3.0"
-    },
     "dependencies": {
-        "puppeteer-core": "^1.19.0"
+        "express": "^4.18.2",
+        "puppeteer": "^21.0.0"
     }
 }

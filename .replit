@@ -6,3 +6,19 @@ channel = "stable-25_05"
 
 [deployment]
 run = ["sh", "-c", "npm install & npm start"]
+
+[workflows]
+runButton = "Web App"
+
+[[workflows.workflow]]
+name = "Web App"
+author = 46508339
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "node server.js"
+
+[[ports]]
+localPort = 5000
+externalPort = 80
