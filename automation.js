@@ -1,5 +1,6 @@
 
-const puppeteer = require('puppeteer');
+// Note: Puppeteer removed for Replit compatibility
+// In production, you would integrate with social media APIs instead
 
 class SocialMediaAutomation {
     constructor() {
@@ -10,11 +11,10 @@ class SocialMediaAutomation {
 
     async initialize() {
         try {
-            this.browser = await puppeteer.launch({
-                headless: false, // Set to true in production
-                args: ['--no-sandbox', '--disable-setuid-sandbox']
-            });
-            console.log('Automation engine initialized successfully');
+            // Mock initialization for demo purposes
+            // In production, this would initialize API connections
+            console.log('Automation engine initialized successfully (mock mode)');
+            return Promise.resolve();
         } catch (error) {
             console.error('Failed to initialize automation engine:', error);
         }
@@ -144,10 +144,7 @@ class SocialMediaAutomation {
 
     async cleanup() {
         await this.stopAutomation();
-        if (this.browser) {
-            await this.browser.close();
-            console.log('Browser closed');
-        }
+        console.log('Automation engine cleaned up');
     }
 
     getStatus() {
